@@ -30,13 +30,10 @@
 	});
 </script>
 
-<main class="relative h-screen w-full overflow-hidden bg-[#008080] text-[#111]">
-	<div class="pointer-events-none absolute inset-0 opacity-20">
-		<div class="h-full w-full bg-[radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.4)_1px,transparent_0)] bg-[size:20px_20px]"></div>
-	</div>
-
+<main class="mainbg relative h-screen w-full overflow-hidden text-[#111]">
+	
 	<section class="relative flex h-[calc(100%-40px)] gap-6 p-6">
-		<div class="grid w-[95px] auto-rows-min gap-4">
+		<div class="grid w-23.75 auto-rows-min gap-4">
 			{#each desktopIcons as icon (icon.name)}
 				<a
 					class="desktop-icon rounded p-1 text-center text-xs text-white no-underline"
@@ -79,14 +76,16 @@
 	<footer class="taskbar absolute inset-x-0 bottom-0 flex h-10 items-center gap-2 px-2">
 		<div class="relative">
 			<button class={['start-btn', startOpen && 'pressed']} type="button" onclick={() => (startOpen = !startOpen)}>
-				<span class="font-black">Start</span>
+				<img src="/src/assets/logo.png" alt="Savepoint" class="h-4 w-4" />
+				<span class="font-bold">Savepoint</span>
 			</button>
 			{#if startOpen}
 				<div class="start-menu absolute bottom-11 left-0 w-56 p-1">
-					<div class="menu-title px-2 py-1 text-xs text-white">Savepoint 95</div>
-					<a class="menu-item block px-3 py-2 no-underline" href="/about/">Profile</a>
-					<a class="menu-item block px-3 py-2 no-underline" href="/blog/">Blog Posts</a>
-					<a class="menu-item block px-3 py-2 no-underline" href="https://windows93.net/" target="_blank" rel="noreferrer">Windows93</a>
+					<div class="menu-title px-2 py-1 font-black text-white">Savepoint 95</div>
+					<a class="menu-item item-1 px-3 py-2 no-underline" href="/about/">🧑🏻‍💻Profile</a>
+					<a class="menu-item item-2 px-3 py-2 no-underline" href="/blog/">📕Blog Posts</a>
+					<a class="menu-item item-3 px-3 py-2 no-underline" href="https://windows93.net/" target="_blank" rel="noreferrer">Windows93</a>
+					<a class="menu-item item-4 px-3 py-2 no-underline" href="/about/">About</a>
 				</div>
 			{/if}
 		</div>
@@ -96,11 +95,55 @@
 </main>
 
 <style>
+
+	@font-face
+	{
+    font-family: "W95fa";
+    src: url(/src/fonts/W95fa/W95fa.woff) format("woff");
+	}
+
+	:global(body) {
+		font-family: "W95fa";
+	}
+
 	.window,
 	.task-window,
-	.clock,
-	.start-menu,
+	.start-menu{
+		border-top:  2px solid #f7f7f7;
+		border-left: 2px solid #f7f7f7;
+		border-right: 2px solid #262626;
+		border-bottom: 2px solid #262626;
+	}
+
+	.mainbg{
+		background:linear-gradient(-45deg,#FF77FF,#8A2BE2) ;
+		background-size: 400% 400%;
+		animation: Gradient 15s ease infinite;
+	}
+
+	@keyframes Gradient {
+		0% {
+			background-position: 0% 50%;
+		}
+		50% {
+			background-position: 100% 50%;
+		}
+		100% {
+			background-position: 0% 50%;
+		}
+	}
+
+	.clock{
+		border-top: 2px solid #808080;
+		border-left: 2px solid #808080;
+		border-right: 2px solid #f7f7f7;
+		border-bottom: 2px solid #f7f7f7;
+	}
+
 	.start-btn {
+		display: inline-flex;
+  		align-items: center;
+  		gap: 4px;
 		border-top: 2px solid #f7f7f7;
 		border-left: 2px solid #f7f7f7;
 		border-right: 2px solid #262626;
@@ -113,7 +156,7 @@
 	}
 
 	.window-titlebar {
-		background: linear-gradient(90deg, #000080, #1084d0);
+		background: linear-gradient(90deg, #8A2BE2, #FF77FF);
 	}
 
 	.window-btn {
@@ -146,7 +189,7 @@
 
 	.start-btn {
 		min-width: 82px;
-		padding: 5px 10px;
+		padding: 3px 5px;
 		background: #c0c0c0;
 	}
 
@@ -158,20 +201,63 @@
 	}
 
 	.start-menu {
+		display: grid;
+		grid-template-columns: 1fr 4fr;
 		background: #c0c0c0;
 	}
 
 	.menu-title {
-		background: linear-gradient(90deg, #000080, #1084d0);
-	}
-
-	.menu-item {
-		color: #111;
+		display: inline-grid;
+		grid-column-start: 1;
+		grid-column-end: 1;
+		grid-row-start:1;
+		grid-row-end:5;
+		justify-content: start;
+		align-content: center;
+		writing-mode: sideways-lr;
+		background: linear-gradient(0deg, #8A2BE2, #FF77FF);
+        font-size: 24px;
 	}
 
 	.menu-item:hover {
 		color: #fff;
 		background: #000080;
+	}
+
+	.menu-item:item-1 {
+		align-content: center;
+		grid-column-start: 2;
+		grid-column-end: 2;
+		grid-row-start:1;
+		grid-row-end:1;
+		color: #111;
+	}
+	
+	.menu-item:item-2{
+		align-content: center;
+		grid-column-start: 2;
+		grid-column-end: 2;
+		grid-row-start:2;
+		grid-row-end:2;
+		color: #111;
+	}
+
+	.menu-item:item-3{
+		align-content: center;
+		grid-column-start: 2;
+		grid-column-end: 2;
+		grid-row-start:3;
+		grid-row-end:3;
+		color: #111;
+	}
+
+	.menu-item:item-4{
+		align-content: center;
+		grid-column-start: 2;
+		grid-column-end: 2;
+		grid-row-start:4;
+		grid-row-end:4;
+		color: #111;
 	}
 
 	.win-btn {
