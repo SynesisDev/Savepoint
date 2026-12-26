@@ -1,0 +1,15 @@
+---
+interface Props {
+	en: string;
+	zh: string;
+}
+const { en, zh } = Astro.props;
+---
+<span lang="en">{en}</span><span lang="zh-CN">{zh}</span>
+
+<style>
+	:global(html[lang='en']) [lang='zh-CN'],
+	:global(html[lang='zh-CN']) [lang='en'] {
+		display: none;
+	}
+</style>

@@ -1,0 +1,100 @@
+---
+import { pages, type Page } from '../consts';
+import { getPosts } from '../posts';
+import Icon from './Icon.astro';
+import Label from './Label.astro';
+
+const posts = await getPosts();
+---
+<button class="control" type="button" id="open-search" aria-haspopup="dialog" aria-controls="search">
+	<Icon name="search" />
+	<span class="sr-only"><Label en="Search" zh="搜索" /></span>
+</button>
+<dialog id="search" aria-labelledby="search-label">
+	<div class="query">
+		<label for="query" id="search-label">
+			<Icon name="search" />
+			<span class="sr-only"><Label en="Search pages and posts" zh="搜索页面和文章" /></span>
+		</label>
+		<input type="search" id="query" autofocus autocomplete="off" placeholder="Search" />
+		<button class="control" type="button" id="close-search">
+			<Icon name="close" />
+			<span class="sr-only"><Label en="Close search" zh="关闭搜索" /></span>
+		</button>
+	</div>
+	<div class="results">
+		{(Object.keys(pages) as Page[]).map(name => (
+			<a href={pages[name].href}>
+				<Icon name={name} /><Label {...pages[name]} />
+			</a>
+		))}
+		{posts.map(({ id, data }) => (
+			<a href={`/blog/${id}/`} data-description={data.description}>
+				<Icon name="posts" />{data.title}
+			</a>
+		))}
+		<p role="status" hidden><Label en="No results" zh="没有找到匹配的结果" /></p>
+	</div>
+</dialog>
+
+<script>
+	const dialog = document.querySelector<HTMLDialogElement>('#search')!;
+	const input = dialog.querySelector('input')!;
+	const links = dialog.querySelectorAll('a');
+	const empty = dialog.querySelector('p')!;
+	if (document.documentElement.lang === 'zh-CN') input.placeholder = '搜索';
+
+	function filter() {
+		const query = input.value.trim().toLowerCase();
+		let found = false;
+		for (const link of links) {
+			const text = `${link.textContent} ${link.dataset.description ?? ''}`;
+			link.hidden = !text.toLowerCase().includes(query);
+			if (!link.hidden) found = true;
+		}
+		empty.hidden = found;
+	}
+
+	document.querySelector('#open-search')!.addEventListener('click', () => {
+		input.value = '';
+		filter();
+		dialog.showModal();
+	});
+	dialog.querySelector('#close-search')!.addEventListener('click', () => dialog.close());
+	input.addEventListener('input', filter);
+	input.addEventListener('keydown', event => {
+		if (event.key === 'Enter' && !event.isComposing) dialog.querySelector<HTMLAnchorElement>('a:not([hidden])')?.click();
+	});
+</script>
+
+<style>
+	dialog {
+		color: var(--ink);
+		background: var(--paper);
+		border: 2px solid;
+		padding: 0;
+		width: min(34rem, calc(100% - 2rem));
+		box-shadow: 6px 6px var(--ink);
+		margin: 15dvh auto auto;
+	}
+	dialog::backdrop { background: rgb(0 0 0 / 55%); }
+	.query, label, a:not([hidden]) {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+	}
+	.query { padding: 8px 8px 8px 16px; border-bottom: 2px solid; }
+	input {
+		min-width: 0;
+		flex: 1;
+		font: inherit;
+		color: inherit;
+		background: none;
+		border: 0;
+		outline: none;
+	}
+	.results { max-height: 55dvh; padding: 6px; overflow: auto; }
+	a { padding: 10px; text-decoration: none; overflow-wrap: anywhere; }
+	a:hover, a:focus-visible { color: var(--paper); background: var(--ink); }
+	p { text-align: center; color: var(--muted); }
+</style>

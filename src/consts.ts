@@ -1,5 +1,11 @@
-// Place any global data in this file.
-// You can import this data from anywhere in your site by using the `import` keyword.
+export const SITE_TITLE = 'Sýnesis';
+export const SITE_DESCRIPTION = 'Sýnesis — Posts and Playground';
 
-export const SITE_TITLE = 'Astro Blog';
-export const SITE_DESCRIPTION = 'Welcome to my website!';
+export const pages = {
+	home: { href: '/', en: 'Home', zh: '首页' },
+	posts: { href: '/blog/', en: 'Posts', zh: '文章' },
+	desktop: { href: '/desktop/', en: 'Launch Desktop', zh: '启动桌面' },
+	friends: { href: '/friends/', en: 'Friends', zh: '友链' },
+} as const;
+
+export type Page = keyof typeof pages;

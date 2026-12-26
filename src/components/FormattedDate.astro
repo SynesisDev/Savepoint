@@ -2,14 +2,6 @@
 interface Props {
 	date: Date;
 }
-
-const { date } = Astro.props;
+const date = Astro.props.date.toISOString().slice(0, 10);
 ---
-
-<time datetime={date.toISOString()}>
-	{date.toLocaleDateString('en-us', {
-		year: 'numeric',
-		month: 'short',
-		day: 'numeric',
-	})}
-</time>
+<time datetime={date}>{date}</time>

@@ -1,0 +1,32 @@
+---
+import { pages, type Page } from '../consts';
+import Icon from '../components/Icon.astro';
+import Label from '../components/Label.astro';
+import Site from './Site.astro';
+
+interface Props {
+	page: Exclude<Page, 'home'>;
+	empty?: boolean;
+}
+const { page, empty = true } = Astro.props;
+const messages = {
+	posts: { en: 'No posts yet.', zh: '还没有文章。' },
+	desktop: { en: 'Desktop playground coming soon.', zh: '桌面实验场正在搭建中。' },
+	friends: { en: 'No links yet.', zh: '还没有友链。' },
+};
+---
+<Site page={page}>
+	<h1><Icon name={page} /><Label {...pages[page]} /></h1>
+	{empty ? <p><Label {...messages[page]} /></p> : <slot />}
+</Site>
+
+<style>
+	h1 {
+		display: flex;
+		align-items: center;
+		gap: 16px;
+		padding-bottom: 20px;
+		border-bottom: 2px solid;
+	}
+	p { margin: 32px 0; color: var(--muted); }
+</style>

@@ -1,52 +1,42 @@
 ---
-// Import the global.css file here so that it is included on
-// all pages through the use of the <BaseHead /> component.
+import '@fontsource/fusion-pixel-12px-proportional-sc';
 import '../styles/global.css';
-import type { ImageMetadata } from 'astro';
-import FallbackImage from '../assets/blog-placeholder-1.jpg';
-import { SITE_TITLE } from '../consts';
-import { Font } from 'astro:assets';
+import { pages, SITE_DESCRIPTION, SITE_TITLE, type Page } from '../consts';
 
 interface Props {
-	title: string;
-	description: string;
-	image?: ImageMetadata;
+	page: Page;
+	title?: string;
+	description?: string;
+	image?: string;
 }
-
-const canonicalURL = new URL(Astro.url.pathname, Astro.site);
-
-const { title, description, image = FallbackImage } = Astro.props;
+const { page, title, description = SITE_DESCRIPTION, image } = Astro.props;
+const pageTitle = (label: string) => page === 'home' ? SITE_TITLE : `${title ?? label} · ${SITE_TITLE}`;
+const canonicalURL = Astro.site && new URL(Astro.url.pathname, Astro.site);
 ---
-
-<!-- Global Metadata -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="color-scheme" content="light dark" />
+<title data-zh={pageTitle(pages[page].zh)}>{pageTitle(pages[page].en)}</title>
+<script is:inline>
+	if (navigator.language.toLowerCase().startsWith('zh')) {
+		document.documentElement.lang = 'zh-CN';
+		document.title = document.querySelector('title').dataset.zh;
+	}
+	try {
+		const theme = localStorage.getItem('theme');
+		if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+	} catch {
+		// Storage may be disabled. CSS still follows the system preference.
+	}
+</script>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="icon" href="/favicon.ico" />
-<link rel="sitemap" href="/sitemap-index.xml" />
-<link
-	rel="alternate"
-	type="application/rss+xml"
-	title={SITE_TITLE}
-	href={new URL('rss.xml', Astro.site)}
-/>
-<meta name="generator" content={Astro.generator} />
-
-<Font cssVariable="--font-atkinson" preload />
-
-<!-- Canonical URL -->
-<link rel="canonical" href={canonicalURL} />
-
-<!-- Primary Meta Tags -->
-<title>{title}</title>
+<link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href="/rss.xml" />
+{canonicalURL && <link rel="canonical" href={canonicalURL} />}
+{Astro.site && <link rel="sitemap" href="/sitemap-index.xml" />}
 <meta name="description" content={description} />
-
-<!-- Open Graph / Facebook -->
-<meta property="og:type" content="website" />
-<meta property="og:url" content={Astro.url} />
-<meta property="og:title" content={title} />
+<meta property="og:type" content={title ? 'article' : 'website'} />
+<meta property="og:title" content={pageTitle(pages[page].en)} />
 <meta property="og:description" content={description} />
-<meta property="og:image" content={new URL(image.src, Astro.url)} />
-
-<!-- Twitter -->
-<meta name="twitter:card" content="summary_large_image" />
+{canonicalURL && <meta property="og:url" content={canonicalURL} />}
+{image && Astro.site && <meta property="og:image" content={new URL(image, Astro.site)} />}
