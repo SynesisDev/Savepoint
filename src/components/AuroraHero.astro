@@ -9,7 +9,7 @@
 		display: grid;
 		place-items: center;
 		min-height: 0;
-		background: #060922;
+		background: var(--paper);
 	}
 
 	canvas {
@@ -37,7 +37,7 @@
 
 		connectedCallback() {
 			const canvas = this.querySelector('canvas')!;
-			const context = canvas.getContext('2d', { alpha: false });
+			const context = canvas.getContext('2d');
 			if (!context) return;
 
 			const motion = matchMedia('(prefers-reduced-motion: reduce)');

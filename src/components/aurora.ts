@@ -30,6 +30,10 @@ export function createAurora(context: CanvasRenderingContext2D) {
 	const image = context.createImageData(width, height);
 	const pixels = new Uint32Array(image.data.buffer);
 	const stars = starfield(width, height);
+	// Each Bayer cell stops at a different row. Untouched pixels stay transparent
+	// so the page color shows through even while the animation is paused.
+	const fadeRows = Math.round(height * 0.11);
+	const cutoff = bayer.map(threshold => height - Math.ceil(fadeRows * threshold));
 	const light = new Float32Array(pixels.length);
 	const violet = new Float32Array(pixels.length);
 	const sky = Float32Array.from({ length: height }, (_, y) => 0.1 + 0.66 * Math.sin(Math.PI * y / height));
@@ -135,6 +139,8 @@ export function createAurora(context: CanvasRenderingContext2D) {
 				purple = tint;
 			}
 			for (let x = 0; x < width; x++) {
+				const cell = (y & 3) * 4 + (x & 3);
+				if (y >= cutoff[cell]) continue;
 				const i = row + x;
 				const source = row + Math.round((x - width / 2) * scale + width / 2);
 				const energy = light[source];
@@ -142,7 +148,7 @@ export function createAurora(context: CanvasRenderingContext2D) {
 					pixels[i] = stars[i];
 					continue;
 				}
-				const threshold = bayer[(y & 3) * 4 + (x & 3)];
+				const threshold = bayer[cell];
 				const hue = (violet[source] + sky[y] * 0.56) / (energy + sky[y]);
 				const ramp = Math.max(0, Math.min(4, Math.floor(hue * 6 - threshold)));
 				// Roll off highlights so overlapping folds keep their color.

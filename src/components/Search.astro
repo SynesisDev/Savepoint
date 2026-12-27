@@ -38,32 +38,34 @@ const posts = await getPosts();
 </dialog>
 
 <script>
-	const dialog = document.querySelector<HTMLDialogElement>('#search')!;
-	const input = dialog.querySelector('input')!;
-	const links = dialog.querySelectorAll('a');
-	const empty = dialog.querySelector('p')!;
-	if (document.documentElement.lang === 'zh-CN') input.placeholder = '搜索';
+	document.addEventListener('astro:page-load', () => {
+		const dialog = document.querySelector<HTMLDialogElement>('#search')!;
+		const input = dialog.querySelector('input')!;
+		const links = dialog.querySelectorAll('a');
+		const empty = dialog.querySelector('p')!;
+		if (document.documentElement.lang === 'zh-CN') input.placeholder = '搜索';
 
-	function filter() {
-		const query = input.value.trim().toLowerCase();
-		let found = false;
-		for (const link of links) {
-			const text = `${link.textContent} ${link.dataset.description ?? ''}`;
-			link.hidden = !text.toLowerCase().includes(query);
-			if (!link.hidden) found = true;
+		function filter() {
+			const query = input.value.trim().toLowerCase();
+			let found = false;
+			for (const link of links) {
+				const text = `${link.textContent} ${link.dataset.description ?? ''}`;
+				link.hidden = !text.toLowerCase().includes(query);
+				if (!link.hidden) found = true;
+			}
+			empty.hidden = found;
 		}
-		empty.hidden = found;
-	}
 
-	document.querySelector('#open-search')!.addEventListener('click', () => {
-		input.value = '';
-		filter();
-		dialog.showModal();
-	});
-	dialog.querySelector('#close-search')!.addEventListener('click', () => dialog.close());
-	input.addEventListener('input', filter);
-	input.addEventListener('keydown', event => {
-		if (event.key === 'Enter' && !event.isComposing) dialog.querySelector<HTMLAnchorElement>('a:not([hidden])')?.click();
+		document.querySelector('#open-search')!.addEventListener('click', () => {
+			input.value = '';
+			filter();
+			dialog.showModal();
+		});
+		dialog.querySelector('#close-search')!.addEventListener('click', () => dialog.close());
+		input.addEventListener('input', filter);
+		input.addEventListener('keydown', event => {
+			if (event.key === 'Enter' && !event.isComposing) dialog.querySelector<HTMLAnchorElement>('a:not([hidden])')?.click();
+		});
 	});
 </script>
 

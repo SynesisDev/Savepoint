@@ -1,6 +1,7 @@
 ---
 import '@fontsource/fusion-pixel-12px-proportional-sc';
 import '../styles/global.css';
+import { ClientRouter } from 'astro:transitions';
 import { pages, SITE_DESCRIPTION, SITE_TITLE, type Page } from '../consts';
 
 interface Props {
@@ -18,17 +19,26 @@ const canonicalURL = Astro.site && new URL(Astro.url.pathname, Astro.site);
 <meta name="color-scheme" content="light dark" />
 <title data-zh={pageTitle(pages[page].zh)}>{pageTitle(pages[page].en)}</title>
 <script is:inline>
-	if (navigator.language.toLowerCase().startsWith('zh')) {
-		document.documentElement.lang = 'zh-CN';
-		document.title = document.querySelector('title').dataset.zh;
+	function localizePage(page) {
+		if (navigator.language.toLowerCase().startsWith('zh')) {
+			page.documentElement.lang = 'zh-CN';
+			page.title = page.querySelector('title').dataset.zh;
+		}
 	}
+	localizePage(document);
 	try {
 		const theme = localStorage.getItem('theme');
 		if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
 	} catch {
 		// Storage may be disabled. CSS still follows the system preference.
 	}
+	document.addEventListener('astro:before-swap', ({ newDocument }) => {
+		localizePage(newDocument);
+		const theme = document.documentElement.dataset.theme;
+		if (theme) newDocument.documentElement.dataset.theme = theme;
+	});
 </script>
+<ClientRouter />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="icon" href="/favicon.ico" />
 <link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href="/rss.xml" />

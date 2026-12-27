@@ -1,0 +1,87 @@
+---
+import Icon from './Icon.astro';
+import Label from './Label.astro';
+
+const interests = [
+	{ icon: 'gamepad', en: 'Indie game developer', zh: '独立游戏开发者' },
+	{ icon: 'cassette', en: 'Retro computing explorer', zh: '复古计算探索者' },
+	{ icon: 'mac', en: 'Macintosh enthusiast', zh: 'Mac爱好者' },
+] as const;
+---
+
+<section aria-labelledby="intro">
+	<div class="profile">
+		<img src="/logo_color.svg" alt="" width="403" height="572" />
+		<div class="bio">
+			<h1 id="intro" lang="en">Hi, I am <span>Sýnesis</span>.</h1>
+			<p lang="en">/dev mode creative</p>
+			<ul>
+				{interests.map(({ icon, en, zh }) => (
+					<li><Icon name={icon} /><Label en={en} zh={zh} /></li>
+				))}
+			</ul>
+		</div>
+		<div class="socials">
+			<a href="https://github.com/SynesisDev" aria-label="GitHub"><Icon name="github" /></a>
+			<a href="https://space.bilibili.com/364402937" aria-label="Bilibili"><Icon name="bilibili" /></a>
+			<span role="img" aria-label="Discord"><Icon name="discord" /></span>
+			<a href="https://x.com/Synesisdev" aria-label="X"><Icon name="x" /></a>
+		</div>
+	</div>
+</section>
+
+<style>
+	section {
+		display: grid;
+		justify-items: center;
+		padding: clamp(72px, 8vw, 128px) 16px clamp(96px, 10vw, 168px);
+	}
+	.profile {
+		display: grid;
+		grid-template-columns: auto auto;
+		align-items: center;
+		gap: 1.45em 2.55em;
+		font-size: clamp(19px, 2.25vw, 38.75px);
+	}
+	img { width: 5.3em; height: auto; }
+	.bio {
+		border-inline-start: 0.22em solid;
+		padding-inline-start: 1.2em;
+	}
+	h1 { font-size: 2em; line-height: 1; }
+	h1 span {
+		background: linear-gradient(to right, #03fdcf, #43abfe);
+		background-clip: text;
+		color: transparent;
+	}
+	p { margin: 0.4em 0 0.55em; color: var(--muted); }
+	ul { margin: 0; padding: 0; list-style: none; }
+	li { display: flex; align-items: center; gap: 0.3em; line-height: 1.25; }
+	li :global(svg) { width: 1em; height: 1em; }
+	.socials {
+		grid-column: 1 / -1;
+		display: flex;
+		gap: 1.25em;
+		align-items: center;
+	}
+	.socials > * { display: grid; place-items: center; min-width: 44px; min-height: 44px; }
+	.socials :global(svg) { width: 1.7em; height: 1.7em; }
+	.socials a:hover, .socials a:focus-visible { color: #43abfe; }
+	@media (max-width: 760px) {
+		.profile {
+			grid-template-columns: 1fr;
+			justify-items: center;
+			font-size: min(5vw, 21.875px);
+			gap: 1.35em;
+		}
+		img { width: 4em; }
+		.bio { border: 0; padding: 0; }
+		h1, p { text-align: center; }
+		ul { width: fit-content; margin: 1em auto 0; }
+		li { line-height: 1.55; }
+		.socials { gap: 0.9em; }
+	}
+	@media (forced-colors: active) {
+		h1 span { color: CanvasText; }
+	}
+</style>

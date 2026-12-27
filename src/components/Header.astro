@@ -34,7 +34,7 @@ const names = Object.keys(pages) as Page[];
 <script>
 	const root = document.documentElement;
 	const dark = matchMedia('(prefers-color-scheme: dark)');
-	document.querySelector('#theme')!.addEventListener('click', () => {
+	function toggleTheme() {
 		const current = root.dataset.theme ?? (dark.matches ? 'dark' : 'light');
 		const theme = current === 'dark' ? 'light' : 'dark';
 		root.dataset.theme = theme;
@@ -43,6 +43,9 @@ const names = Object.keys(pages) as Page[];
 		} catch {
 			// Keep the in-page choice even when storage is unavailable.
 		}
+	}
+	document.addEventListener('astro:page-load', () => {
+		document.querySelector('#theme')!.addEventListener('click', toggleTheme);
 	});
 </script>
 
