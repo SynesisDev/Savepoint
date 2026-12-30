@@ -1,5 +1,6 @@
 :root {
 	color-scheme: light dark;
+	scrollbar-gutter: stable;
 	--paper: light-dark(#fff, #000);
 	--ink: light-dark(#000, #fff);
 	--muted: light-dark(#555, #aaa);
