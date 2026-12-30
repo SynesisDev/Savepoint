@@ -3,7 +3,7 @@ title: '欢迎来到存档点'
 pubDate: 2026-03-12
 description: '此Blog的起源故事'
 author: 'Sýnesis'
-heroImage: '..\..\assets\whyisetupthisblog.png'
+heroImage: '../../assets/whyisetupthisblog.png'
 tags: ["blogging", "essay", "history of pages"]
 ---
 
